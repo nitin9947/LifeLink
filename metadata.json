@@ -1,0 +1,6 @@
+{
+  "name": "LifeLink Emergency Network",
+  "description": "A premium realtime emergency response network connecting patients, ambulances, hospitals, doctors, police, and volunteers.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

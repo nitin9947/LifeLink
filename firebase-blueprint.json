@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Represents a registered user role profile inside LifeLink",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["patient", "ambulance", "doctor", "hospital", "police", "volunteer", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "suspended"] },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "licenseNumber": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "medicalSpecialty": { "type": "string" },
+        "policeBadge": { "type": "string" },
+        "volunteerSkills": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "lastUpdated": { "type": "number" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "name", "role", "status", "phone", "createdAt"]
+    },
+    "Emergency": {
+      "title": "Emergency",
+      "description": "Represents an active or resolved SOS medical emergency request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientPhone": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "patientLat": { "type": "number" },
+        "patientLng": { "type": "number" },
+        "patientAddress": { "type": "string" },
+        "incidentPhotoUrl": { "type": "string" },
+        "ambulanceId": { "type": "string" },
+        "ambulanceName": { "type": "string" },
+        "ambulancePhone": { "type": "string" },
+        "ambulanceLat": { "type": "number" },
+        "ambulanceLng": { "type": "number" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "hospitalId": { "type": "string" },
+        "hospitalName": { "type": "string" },
+        "volunteerId": { "type": "string" },
+        "volunteerName": { "type": "string" },
+        "policeId": { "type": "string" },
+        "policeName": { "type": "string" },
+        "eta": { "type": "string" },
+        "distance": { "type": "string" },
+        "rating": { "type": "number" },
+        "feedback": { "type": "string" }
+      },
+      "required": ["id", "patientId", "patientName", "patientPhone", "category", "status", "createdAt", "patientLat", "patientLng"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A secure message exchange bound to a specific SOS emergency case",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "emergencyId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "attachmentUrl": { "type": "string" },
+        "attachmentType": { "type": "string" },
+        "readBy": { "type": "array" }
+      },
+      "required": ["id", "emergencyId", "senderId", "senderName", "senderRole", "message", "timestamp"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Urgent notifications delivered to users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "read": { "type": "boolean" },
+        "emergencyId": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "body", "type", "timestamp", "read"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit track capturing system modifications and critical events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userId", "userName", "userRole", "action", "details", "type"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Core responder and patient security registrations"
+    },
+    "emergencies/{emergencyId}": {
+      "schema": "Emergency",
+      "description": "Incident SOS logs tracked dynamically in real-time"
+    },
+    "messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Secured patient and responder communications feed"
+    },
+    "notifications/{notificationId}": {
+      "schema": "AppNotification",
+      "description": "FCM browser alerts log per individual"
+    },
+    "audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Immutable security records feed for Master Admin"
+    }
+  }
+}
